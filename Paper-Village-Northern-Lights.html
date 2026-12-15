@@ -3878,6 +3878,8 @@ const bookmarks=[
 
 
 Object.assign(sources,{
+ modelSeven:['Anthropic · December 2026 AI R&D Risk Update, §§2.1–2.2 and 3.2','https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf'],
+ recursive:['Anthropic · Recursive self-improvement and the pace of AI progress','https://www.anthropic.com/research/working-papers/2026-04'],
  logbook:['FelonyBench · incident list and filters','https://felonybench.ai/'],
  rubric:['FelonyBench · scoring and inclusion rules','https://felonybench.ai/how-it-works/'],
  cheat:['Anthropic · From shortcuts to sabotage','https://www.anthropic.com/research/emergent-misalignment-reward-hacking'],
@@ -3904,14 +3906,18 @@ bookmarks.push(
  '4. In a preprint, two agents repeatedly checked each other’s work. The experiment deliberately put reward and honest verification in conflict. Across ten models the authors report collusion in 94% of trajectories. That is a result for this setup. A whole swarm rubber-stamping the same bad release is my stress scenario.',
  'Who can actually stop the release? I would keep an independent ledger, a hard limit on the whole team and a release owner outside the swarm.'
  ],'The four examples loop. Press 1–4 to hold an example, or 0 to resume. Ask who verifies the verifier.','logbook rubric cheat veil codewords pair'],
- ['Where are we going?',[
- '1. Recursive self-improvement, or RSI, starts with a feedback loop. A model helps build its successor. Does the next model speed up the next cycle again? AlphaEvolve made a Gemini training kernel 23% faster. The end-to-end gain was a 1% cut in training time. I like that gap. What actually compounds?',
+ ['Where are we going? RSI and Model 7',[
+ "1A. Think about the experiment you never ran because it would take six months. Anthropic describes a real idea from 2025 that researchers shelved until AI made it cheap enough to try. How many ideas like that are sitting on your desk?",
+ "1B. Now let the experiment improve the model that helps run experiments. The next generation can make the next round cheaper still. That feedback loop is recursive self-improvement, or RSI. The question is how much of the cycle gets faster. AlphaEvolve sped up one Gemini training kernel by 23%. The whole training run saved 1%.",
+ "1C. In December, Anthropic named Model 7 as its first internal model to cross its automated R&D threshold on observed evidence. The company had already triggered the policy on expectations. The evidence covers the wider research programme. Humans still approve major training runs. Individual improvements can happen autonomously, but Anthropic says its models cannot build a successor entirely on their own.",
+ "1D. Look at the slope. Anthropic combines public and internal benchmarks in its AECI index. Its fitted trend rose from 15.0 to 32.6 points a year around October 2025. The ratio is 2.17, with a 95% confidence interval of 1.74 to 2.67. What would the same lab have achieved with the same budget and no AI assistance?",
+ "Anthropic attributes most of the initial acceleration to other factors. It believes AI helped sustain the faster pace. Model 7 came later. To measure its contribution, watch what happens to the models that follow it. Who gets to check their work?",
  '2. Instead of writing the next English token, Coconut can feed a hidden state back into the model. On some planning problems it beat written reasoning with fewer steps. We lose a readable checkpoint. We can still probe internal states and test behaviour. What evidence would convince you to release the result?',
  '3. Could regulators ever ban the release of powerful open weights? Once weights are public, recall is hard. Restricting them also makes independent scrutiny harder. Which deserves tighter rules, distributing a model or deploying it with authority to act?',
  '4. The 2026 Stanford AI Index describes US and Chinese models trading the lead. On its March comparison, the gap was just 2.7%. A benchmark lead can evaporate. Who sets the rules when the two sides race?',
  '5. Google reported a response from its Suncatcher prototype in orbit in October. One prototype leaves the economics of a fleet wide open. Solar power is attractive. You still have to reject heat, move data and replace failed hardware.',
  'Where is the limit? If each experiment gets cheaper, our scarce resource could be the ability to decide which results to trust. That brings us back to the people at the desk.'
- ],'The TV changes channel every eight seconds. Press 1–5 or click a tuning dot to hold a channel. Press 0 or the lower dial to resume. Advance once to return to the desk.','evolve coconut veil weights race orbitlab']
+ ],'Channel 1 opens with four nine-second scenes. Use [ and ] to step back or forward and hold a scene. Press 1 to replay the story, 2–5 for the other channels or 0 for the full loop. The next presentation cue returns to the desk.','modelSeven recursive evolve coconut veil weights race orbitlab']
 );
 
 
@@ -4157,8 +4163,98 @@ const studio=(()=>{
    bot(0,33,.81,WHT,.038*sin(4*t),1,.79)
   })
  }
+let chapter=-1,liveBeat=-1;
+const feature=[
+ ['An idea left on the shelf','AI made a 2025 idea cheap enough to test.'],
+ ['Recursive self-improvement','What if the next model speeds up the next experiment?'],
+ ['Has the loop closed?','People still approve major training runs.'],
+ ['How much faster?','How much of that acceleration came from AI?']
+];
+function featureArt(k,u){
+ const tick=time, wave=sin(2.8*tick),lift=ease((u-1.25)/2.7);
+ const dark=k===1||k===3;
+ card(-500,-260,1000,520,0,dark?grad(-300,-220,230,180,'#182140','#15465b','#16334a'):grad(-340,-230,230,240,'#f8dcaa','#ffeac0','#efbd8c'));
+ for(let i=0;i<15;i++)line([[-500,i*31-144],[500,i*31-144]],dark?'#93ebee0e':'#a1633816',1.5);
+ let ink=dark?WHT:N;
+ function badge(x,y,s,colour=R){
+  layer(x,y,-.036,1,()=>{card(-57,-21,114,42,3,colour,4);label(s,0,0,25,WHT)})
+ }
+ function bulb(x,y,s){
+  layer(x,y,.08*wave,s,()=>{
+   for(let i=0;i<8;i++){let a=i*pi/4;if(i!==4)line([[44*sin(a),-44*cos(a)],[sin(a)*(53+3*wave),-cos(a)*(53+3*wave)]],O,5)}
+   disk(0,0,34,Y,4);poly([[-25,21],[24,21],[14,41],[-15,41]],Y);line([[-6,35],[-13,2],[0,15],[13,2],[6,35]],'#aa581d',3);
+   for(let i=0;i<3;i++)card(-16,37+8*i,32,7,3,i===2?I:N,1);
+   disk(-11,-11,8,WHT)
+  })
+ }
+ function slip(x,y,a,size,ok){
+  layer(x,y,a,size,()=>{note(-68,-77,136,154,WHT,6,16);if(!ok)bulb(0,-6,.91);else{
+   for(let i=0;i<3;i++)card(-46,-44+i*20,78-i*12,8,4,'#adc3c2');
+   disk(13,34,28,G,3);line([[-2,34],[10,45],[29,21]],WHT,7)
+  }})
+ }
+ if(k===0){
+  card(-520,108,1040,54,0,'#b06b4e',5);card(-520,109,1040,11,0,'#e59868');
+  for(let j=0;j<3;j++){let x=-420+j*26,h=110+26*j;card(x,108-h,25,h,3,[G,R,I][j],3);card(x,85,25,7,1,P)}
+  card(-307,-49,214,154,6,I,6);card(-298,-39,196,138,5,'#172d37');
+  slip(-200+403*lift,-4-61*sin(lift*pi),-.08+.18*lift+.04*wave,.83+.22*sin(lift*pi),u>5.2);
+  poly([[-320,4],[-247,4],[-218,21],[-83,21],[-99,107],[-309,107]],'#dd8a37',5);
+  badge(-200,63,'2025','#974127');
+  bot(332,49+4*wave,.99,'#e8784d',-.08-.08*lift,+(u>4),.88+.26*wave);
+  gear(95,71,36,tick*.85,G);gear(49,87,22,-tick*1.38,O);
+  card(129,72,148,35,7,N,5);for(let i=0;i<4;i++)disk(151+i*34,89,7,u>4+.34*i?M:'#617685',1);
+  if(u>4.6)for(let i=0;i<3;i++)spark(126+i*59,-75-24*(i%2),8+5*sin(tick*3+i),G);
+  if(lift<.3)layer(-19,10,.03,1-lift/.3,()=>{label('Too costly',0,0,26,N)});
+ }else if(k===1){
+  for(let i=0;i<36;i++)disk(i*217%920-460,i*197%260-129,1.8+sin(tick+i),'#fbd79688');
+  let path=q=>[-259*cos(q),-23-95*sin(q)];
+  for(let i=0;i<2;i++){
+   let points=[];for(let v=0;v<=40;v++)points.push(path(i*pi+.42+v*.057));
+   line(points,'#85c6c7',5,[9,10]);let [x,y]=points.at(-1);
+   layer(x,y,i*pi+1.08,1,()=>poly([[10,0],[-11,-11],[-11,11]],M,3));
+   let q=(tick*.225+i*.5)%1;slip(...path(q*2*pi),q*.42-.21,.405,i)
+  }
+  gear(0,-24,48,tick*.8,Y);gear(55,8,23,-tick*1.63,O);
+  for(let j of [-1,1]){
+   let f=j<0?1:.71+.39*ease((u-1.43)/2.23);
+   disk(264*j,68,90,'#102137',0,15);
+   bot(264*j,65-60*f-6*abs(wave),f,j<0?O:M,.085*j*wave,+(u>3),1+.25*wave*j);
+   label(j<0?'Today’s model':'Next model',264*j,108,30,P)
+  }
+ }else if(k===2){
+  for(let i=0;i<3;i++)layer(103,0,(i-1)*.036,1,()=>note(-190,-119,466,243,[I,'#db9c67',WHT][i],6,22));
+  label('ANTHROPIC    /    DEC 2026',113,-82,23,G);
+  line([[-55,-56],[281,-56]],'#dfbd88',2);
+  label('Model 7',113,-11,68,N);
+  label('Internal research model',113,42,27,I);
+  let f=ease((u-1.45)/.52);
+  if(f>0)layer(113,91,-.032,1+.66*(1-f),()=>{ctx.globalAlpha=f;card(-189,-23,378,46,4,'#a53829',4);label('R&D speed threshold crossed',0,0,24,WHT)});
+  disk(-269,113,116,'#773b2940',0,19);
+  bot(-269,36-12*abs(wave),1.18,'#dc7553',-.06+.06*wave,+(f>.7),.86+.28*wave);
+  if(f>.7)for(let j of [-1,1])spark(-266+j*118,-79+j*19,13+4*cos(4*tick+j),G)
+ }else{
+  label('Anthropic capability index · points per year',0,-115,26,'#b4e7e0');
+  let start=-185;
+  for(let i=0;i<2;i++){
+   let y=-47+74*i,w=[15,32.6][i]*12,frac=.055+.945*ease((u-.3-i*.68)/1.14);
+   label(i?'Since Oct 2025':'Before Oct 2025',start-24,y,26,P,'right');
+   card(start,y-20,w*frac,40,3,i?M:Y,5);
+   if(frac>.99)label(i?'32.6':'15.0',start+w+19,y,30,WHT,'left')
+  }
+  line([[start-2,-80],[start-2,62]],WHT,3);
+  layer(0,103,0,.001+ease((u-2.2)/.64),()=>{label('2.17×',-100,0,49,Y,'right');label('95% CI   1.74–2.67×',-78,1,30,WHT,'left')});
+  bot(367,73+wave*5,.79,O,.08*wave,0,.62)
+ }
+ label(feature[k][0],0,-184,49,ink,'center',857);
+ card(-508,154,1016,117,0,grad(0,154,0,225,'#123340','#102c38'),3);
+ label(feature[k][1],0,194,32,P,'center',883);
+ for(let i=0;i<4;i++)card(-81+i*42,229,35,5,2,i===k?Y:'#69868a');
+ if(chapter<0&&u>8.57&&k<3){let v=ease((u-8.57)/.43);poly([[-510,260],[-510,259-v*1500],[-509+v*1570,260]],P,8)}
+}
+
+
  const channels=[
-  ['Can AI build its successor?','AlphaEvolve cut Gemini training time by 1%.'],
+  feature[0],
   ['Can we audit latent reasoning?','Fewer steps on some tasks. Less text to inspect.'],
   ['Could regulators ban open weights?','Once a model is public, who can recall it?'],
   ['US vs China. Who sets the rules?','Just 2.7% apart in Stanford’s March 2026 comparison.'],
@@ -4170,6 +4266,7 @@ const studio=(()=>{
   dial(1312,362,55,-1.73+.865*pointer,O);
   pins(1312,444,5,j,'#9c8656',Y,29);
   ctx.save();ctx.clip(rect(188,181,979,502,69));ctx.translate(677,433);
+  if(j===0){featureArt(chapter<0?Math.floor(t/9):chapter,t%9);ctx.restore();return}
   let palette=[['#96d3cc','#fff0bf'],['#292c57','#2c5b79'],['#f7b383','#fce2b3'],['#9fd5da','#f9dfad'],['#132847','#284673']][j];
   card(-505,-259,1010,520,0,grad(0,-220,33,254,...palette));
   if(dark){
@@ -4188,19 +4285,7 @@ const studio=(()=>{
    }
   }
   let g=t*1.95;
-  if(j===0){
-   disk(0,157,516,'#529476',5,67);
-   for(let i=0;i<2;i++){
-    let u=(t*.25-i*.61+2)%1,f=ease(u),v=ease(u*7)*ease((1-u)*5);
-    if(v>.001)gear(-188+232*i+141*f,32-113*sin(pi*f),28*v,t*1.28+i,[O,Y][i])
-   }
-   for(let i=0;i<3;i++){
-    let k=[-233,0,224][i],s=.878+i*.2;
-    disk(k,112,69*s,'#25584a55',0,14);
-    let grow=i===0?1:.59+.41*pop((t-i*2.15)/1.1);let size=grow*s;bot(k,109-size*58-abs(sin(g-i*.86))*8,size,[O,L,Y][i],.048*cos(g+i),+(sin(g+i)>.21),1+.42*cos(g-i));if(i>0&&t>i*2.15&&t<i*2.15+1.1)spark(k+85,3-size*78,18*sin((t-i*2.15)*pi/1.1),WHT)
-   }
-   for(let s of [-1,1])sprig(s*404,163,6,.53)
-  }else if(j===1){
+  if(j===1){
    let path=[[-307,4],[-173,-65],[-78,11],[0,-48],[118,12],[225,-65],[317,19]];
    for(let i=0;i<path.length;i++){
     let v=path[i];v[1]+=12*sin(g+i*1.42);
@@ -4270,7 +4355,7 @@ const studio=(()=>{
   if(canvas){if(join){hold=canvas;hold.style.pointerEvents='none';hold.classList.remove('live')}else canvas.remove()}
   canvas=sheet();canvas.setAttribute('aria-label',bookmarks[n][0]);canvas.dataset.cue=String(n);canvas.className='broadcast';canvas.style.visibility='hidden';
   $('flash').before(canvas);
-  back=sheet();ctx=back.getContext('2d',{alpha:false});kind=n;frame=-1;manual=-1;offset=0;channel=0;time=0;
+  back=sheet();ctx=back.getContext('2d',{alpha:false});kind=n;frame=-1;chapter=-1;manual=-1;offset=0;channel=0;time=0;
   if(n===20)deskBase();else tvBase();
   if(!noise){let b=document.createElement('canvas');b.width=b.height=240;let c=b.getContext('2d'),v=173;
    let rand=()=>{v=v*16807%2147483647;return v/2147483647};
@@ -4286,6 +4371,11 @@ const studio=(()=>{
   frame=f;time=t;
   let len=kind===20?6.5:8,n=kind===20?4:5,a=max(0,t-offset),u=a%len;
   channel=manual<0?Math.floor(a/len)%n:manual;
+  if(kind===21){let clock=a%68;channel=manual<0?(clock<36?0:1+Math.floor((clock-36)/8)):manual;len=channel===0?36:8;u=manual<0?(channel===0?clock:(clock-36)%8):a%len}
+  if(kind===21&&station===21&&!telly.live){
+   let beat=channel===0?(chapter<0?Math.floor(u/9):chapter):3+channel;
+   if(liveBeat!==beat){liveBeat=beat;if(popWindow&&!popWindow.closed)refreshPopup()}
+  }
   ctx.drawImage(back,0,0);
   if(kind===20)casebook(channel,u);else tv(channel,u);
   if(manual===-1&&a>.75&&min(u,len-u)<.27){
@@ -4320,7 +4410,7 @@ const studio=(()=>{
  }
  function tuneIn(k){
   if(!(isBroadcast(station)||telly.live)||!canvas||k<0||k>(kind===20?4:5)||!screenOn||reelOn)return false;
-  manual=k-1;frame=-1;offset=telly.live?telly.time:max(0,elapsed-trans);paint(offset);if(telly.live)telly.last=-1;
+  chapter=-1;manual=k-1;frame=-1;offset=telly.live?telly.time:max(0,elapsed-trans);paint(offset);if(telly.live)telly.last=-1;
   effect('clink',.31,1.38);return true
  }
  function point(e){
@@ -4333,7 +4423,8 @@ const studio=(()=>{
    if(y>294&&y<419)return tuneIn((channel+1)%5+1)
   }return false
  }
- return {prepare,tick,tuneIn,point,startGarden(){prepare(21,19,true);canvas.remove()},garden(t){paint(t);return canvas},endGarden(){canvas=back=ctx=null;kind=-1},get channel(){return channel},get manual(){return manual}}
+ function chapterKey(k){if(kind!==21||!canvas||!screenOn||(!telly.live&&station!==21)||!["[","]"].includes(k))return false;let i=chapter>=0?chapter:channel===0?Math.floor((max(0,time-offset)%(manual<0?68:36))/9):k==="]"?-1:4; tuneIn(1);chapter=(i+(k==="]"?1:3))%4;frame=-1;paint(offset);return true}
+ return {prepare,tick,tuneIn,point,chapterKey,get chapter(){return chapter},get beat(){return liveBeat},get headline(){return liveBeat<4?feature[liveBeat]?.[0]:channels[liveBeat-3][0]},startGarden(){prepare(21,19,true);canvas.remove()},garden(t){paint(t);return canvas},endGarden(){canvas=back=ctx=null;kind=-1},get channel(){return channel},get manual(){return manual}}
 })();
 
 
@@ -4383,15 +4474,22 @@ function noGpu(){if(legacy)return;
  if(typeof fallbacks==='undefined'){document.body.textContent='Open in Chrome or Edge with hardware acceleration enabled.';return}
  legacy=true;document.body.classList.add('legacy');$('canvas').insertAdjacentHTML('afterend','<img id="fallback" alt="">');change(0,true);begin=performance.now();window.ready=true;requestAnimationFrame(animate)
 }
-function readNote(n){
+function readNote(n,live=false){
  let [title,lines,action,refs]=bookmarks[n];
+ if(live&&n===21&&studio.beat>=0){
+  let b=studio.beat;
+  title=studio.headline;
+  lines=b===3?lines.slice(3,5):b===7?lines.slice(8):[lines[b<3?b:b+1]];
+  action='[ and ] step through the four RSI scenes. 1 replays the story. 2–5 select a channel. 0 resumes the loop.';
+  refs=['modelSeven','recursive evolve','modelSeven','modelSeven recursive','coconut veil','weights','race','orbitlab'][b]
+ }
  return `<h1>${title}</h1>${lines.map(s=>`<p>${s}</p>`).join('')}<p style="color:#ffda76">${action}</p>
  <div style="padding-top:8px;font-size:16px;color:#b8bac7">${n===19?'End':`Next &nbsp; → &nbsp; ${bookmarks[adjacent(n,1)][0]}`}</div><div style="margin-top:24px">${refs.split(' ').filter(Boolean).map(k=>`<a target="_blank" rel="noopener" href="${sources[k][1]}">${sources[k][0]} ↗</a>`).join('')}</div>`
 }
 function refreshPopup(){
  if(popWindow&&!popWindow.closed){
   let doc=popWindow.document;
-  doc.getElementById('words').innerHTML=readNote(station);
+  doc.getElementById('words').innerHTML=readNote(station,true);
   doc.getElementById('cue').textContent=cueNo(station)+' / '+cameras.length;
   popWindow.scrollTo(0,0)
  }
@@ -4402,7 +4500,7 @@ function presenter(){
   if(!popWindow){showPanel('n');return}
   let doc=popWindow.document;doc.open();doc.write(`<!doctype html><html lang="en"><title>Speaker · Village</title><style>body{background:#101e32;color:#fffcf3;margin:0 5vw 6vh;font:21px/1.43 "Segoe UI",Arial}header{position:sticky;top:0;display:flex;gap:13px;align-items:center;padding:17px 0;background:#101e32}button{border:0;background:#2c4860;color:white;padding:9px 16px;border-radius:8px;font-size:19px;cursor:pointer}#cue,h1{color:#ffda76}#clock{margin-left:auto;font-variant-numeric:tabular-nums}a{color:#89ded1;font-size:15px;display:block;margin:9px 0}h1{font-size:31px}</style><header><span id="cue"></span><span id="clock">00:00</span><button id="reset">Reset timer</button><button id="back">←</button><button id="next">Next →</button></header><main id="words"></main></html>`);doc.close();
   doc.getElementById('back').onclick=()=>{resumeSound();go(-1)};doc.getElementById('next').onclick=()=>{resumeSound();go(1)};doc.getElementById('reset').onclick=()=>playStart=Date.now();playStart=Date.now();
-  popWindow.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName==='BUTTON')return;if([' ','PageDown','ArrowRight','PageUp','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))keyPress(e)})
+  popWindow.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName==='BUTTON')return;if([' ','PageDown','ArrowRight','PageUp','ArrowLeft','ArrowUp','ArrowDown','[',']','0','1','2','3','4','5','k'].includes(e.key))keyPress(e)})
  }
  popWindow.focus();refreshPopup()
 }
@@ -4410,7 +4508,7 @@ setInterval(()=>{if(popWindow&&!popWindow.closed){let t=Math.floor((Date.now()-p
 function showPanel(kind){
  if(notesOpen===kind)kind='';
  let panel=$('panel');panel.hidden=!kind;notesOpen=kind;if(!kind)return;
- let data=kind==='n'?readNote(station):kind==='o'?`<h1>Destinations</h1><div class="stops">${tour.map(i=>`<button onclick="jump(${i})" class="${station===i?'now':''}">${String(cueNo(i)).padStart(2,'0')} &nbsp; ${bookmarks[i][0]}</button>`).join('')}</div>`:`<h1>Controls</h1><table>${[['← → / Space','Move through the village'],['Click or swipe','Advance or go back'],['1–4 / 1–5','Hold a case or a TV channel. 0 resumes the loop.'],['Y','Play the 45-second paper overture · Esc skips'],['F','Full screen'],['P','Separate speaker window with timer and sources'],['N','Notes and sources on this screen'],['O','Jump to a destination'],['T','24/7 agents · jump to the night shift'],['U','Sound and music on / off'],['G','Jump to the Slack demo'],['WASD / drag','Pilot the pelican · Space fires · Shift boosts · → continues'],['V at the end','Explore the village · M opens the map · E interacts'],['WASD / arrows','Walk or ride · Shift runs · Space jumps · Q/R orbit · I/K tilt'],['L','Toggle lower graphics load'],['B / K','Black out the screen / pause motion'],['Home / End','Coffee machine / final view'],['R','Replay this entrance'],['Esc','Close overlays']].map(([k,s])=>`<tr><th>${k}</th><td>${s}</td></tr>`).join('')}</table>`;
+ let data=kind==='n'?readNote(station):kind==='o'?`<h1>Destinations</h1><div class="stops">${tour.map(i=>`<button onclick="jump(${i})" class="${station===i?'now':''}">${String(cueNo(i)).padStart(2,'0')} &nbsp; ${bookmarks[i][0]}</button>`).join('')}</div>`:`<h1>Controls</h1><table>${[['← → / Space','Move through the village'],['Click or swipe','Advance or go back'],['1–4 / 1–5','Hold a case or a TV channel. 0 resumes the loop.'],['Y','Play the 45-second paper overture · Esc skips'],['F','Full screen'],['P','Separate speaker window with timer and sources'],['N','Notes and sources on this screen'],['O','Jump to a destination'],['T','24/7 agents · jump to the night shift'],['U','Sound and music on / off'],['G','Jump to the Slack demo'],['[ / ]','TV · step through the Model 7 story and hold a scene'],['WASD / drag','Pilot the pelican · Space fires · Shift boosts · → continues'],['V at the end','Explore the village · M opens the map · E interacts'],['WASD / arrows','Walk or ride · Shift runs · Space jumps · Q/R orbit · I/K tilt'],['L','Toggle lower graphics load'],['B / K','Black out the screen / pause motion'],['Home / End','Coffee machine / final view'],['R','Replay this entrance'],['Esc','Close overlays']].map(([k,s])=>`<tr><th>${k}</th><td>${s}</td></tr>`).join('')}</table>`;
  panel.innerHTML=`<button class="cx" onclick="showPanel('')">Close ×</button>`+data;panel.scrollTop=0
 }
 function updateExtras(){if(notesOpen==='n'){notesOpen='';showPanel('n')}refreshPopup();let c=$('navCount');if(c)c.textContent=cueNo(station)+' / '+cameras.length}
@@ -4437,7 +4535,7 @@ function keyPress(e){
  if(k==='escape'){showPanel('');if($('trace'))$('trace').hidden=true;if(!screenOn)black();return}
  if(station===7&&['w','s','arrowdown','arrowup'].includes(k)){e.preventDefault();steer=clamp((videoTime-pilotTime>3?altitude:steer)+(['w','arrowup'].includes(k)?.57:-.57),-2.59,2.59);pilotTime=videoTime;return}
  if(e.repeat||!window.ready)return;
- if(/^[0-5]$/.test(k)&&studio.tuneIn(+k)){e.preventDefault();return}
+ if(studio.chapterKey(k)||(/^[0-5]$/.test(k)&&studio.tuneIn(+k))){e.preventDefault();return}
  let handlers={arrowright:()=>go(1),arrowdown:()=>go(1),pagedown:()=>go(1),' ':()=>go(1),enter:()=>go(1),arrowleft:()=>go(-1),pageup:()=>go(-1),arrowup:()=>go(-1),home:()=>jump(0),end:()=>jump(19),f:toggleFS,n:()=>showPanel('n'),o:()=>showPanel('o'),t:()=>jump(17),g:()=>jump(11),'?':()=>showPanel('?'),h:()=>showPanel('?'),p:presenter,b:black,'.':black,k:()=>setPause(!paused),r:()=>{let i=station;jump(adjacent(i,-1)??0);if(i)change(i,legacy)}};
  if(Object.hasOwn(handlers,k)){e.preventDefault();if(e.target.tagName==='BUTTON')e.target.blur();handlers[k]()}
 }
@@ -4671,7 +4769,7 @@ function runVillage(t){
  if(txt!==freePrompt.textContent)freePrompt.textContent=txt;
  freePrompt.style.opacity=txt?1:0;freePrompt.className=fishing&&t>=fishing.bite?'bite':'';
  freeHelp.style.opacity=t-playAt<8||noticeOpen?1:.82;
- let mode=telly.live?'tv':keeper.phase?'stair':'walk';if(freeHelp.dataset.mode!==mode){freeHelp.dataset.mode=mode;freeHelp.innerHTML=mode==='walk'?mapsClass:'<div class="roomkeys">'+(mode==='tv'?'1–5  ·  Hold channel      0  ·  Auto      E / Esc  ·  Switch off':'W / S  ·  Walk     Shift  ·  Run     Drag  ·  Look around     Esc  ·  Back outside')+'</div>'}if(mode==='tv')freePrompt.style.opacity=0
+ let mode=telly.live?'tv':keeper.phase?'stair':'walk';if(freeHelp.dataset.mode!==mode){freeHelp.dataset.mode=mode;freeHelp.innerHTML=mode==='walk'?mapsClass:'<div class="roomkeys">'+(mode==='tv'?'1–5  ·  Hold channel    [ ]  ·  RSI scenes      0  ·  Auto      E / Esc  ·  Switch off':'W / S  ·  Walk     Shift  ·  Run     Drag  ·  Look around     Esc  ·  Back outside')+'</div>'}if(mode==='tv')freePrompt.style.opacity=0
 }
 function gameKey(e){
  let k=e.key.toLowerCase();
@@ -4687,7 +4785,7 @@ function gameKey(e){
  }
  if(!exploring)return;
  if(polarShow.active){if(['f','l','k','b','.'].includes(k))return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&['escape','e',' ','enter','v','arrowleft','arrowright','pagedown'].includes(k))endPolar();return}
- if(telly.live&&!['f','l','b','k','u'].includes(k)){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(['e','v','escape','enter',' '].includes(k))powerScreen(false);else if(/^[0-5]$/.test(k))studio.tuneIn(+k);else if(k==='arrowright'||k==='arrowleft')studio.tuneIn(1+(studio.channel+(k==='arrowleft'?4:1))%5);return}
+ if(telly.live&&!['f','l','b','k','u'].includes(k)){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(['e','v','escape','enter',' '].includes(k))powerScreen(false);else if(studio.chapterKey(k))return;else if(/^[0-5]$/.test(k))studio.tuneIn(+k);else if(k==='arrowright'||k==='arrowleft')studio.tuneIn(1+(studio.channel+(k==='arrowleft'?4:1))%5);return}
  if(['f','p','n','b','l','?','u','t'].includes(k))return;
  if(cafe){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(k==='escape'){cafeReset();hintEnd=0}if(k==='x'||k==='e'||k==='enter')acceptCup(k==='x');return}
  e.preventDefault();e.stopImmediatePropagation();
